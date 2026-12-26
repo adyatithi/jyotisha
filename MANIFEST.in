@@ -1,5 +1,6 @@
 # Include the license file
 include LICENSE.txt
+include LICENSE-MIT.txt
 
 # Include the data files
 recursive-include jyotisha/panchaanga/temporal/festival/data *
