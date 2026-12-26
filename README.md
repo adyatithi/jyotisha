@@ -19,6 +19,6 @@ branch of jyotisham/adyatithi).
   built on them is too (jyotisham/jyotisha#218). Upstream's code is MIT; its notice is kept in
   `LICENSE-MIT.txt`.
 - **Fixes go upstream too**, where they apply to upstream's code.
-- **Shraaddha tithis** are no longer computed here; the field stays on each day for writers to read.
+- **Shraaddha tithis** have too many different rules and are not reliably computable with ease — so they are no longer computed here; the field stays on each day for writers to read.
 
 Intro, user-guide, contribution guide, example calendars etc. may be found [here](https://jyotisham.github.io/jyotisha/).
