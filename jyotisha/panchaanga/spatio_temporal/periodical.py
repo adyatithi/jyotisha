@@ -15,7 +15,6 @@ from jyotisha.panchaanga.temporal.festival import nirnaya
 from jyotisha.panchaanga.temporal.festival.applier import tithi_festival, ecliptic, solar, vaara, rule_repo_based, \
   FestivalAssigner
 from jyotisha.panchaanga.temporal.time import Date
-from jyotisha.panchaanga.temporal.tithi import ShraaddhaTithiAssigner
 from jyotisha.panchaanga.temporal.zodiac.angas import Tithi
 from jyotisha.util import default_if_none
 from sanskrit_data import collection_helper
@@ -150,17 +149,21 @@ class Panchaanga(common.JsonObject):
       self.delete_festivals_on_date(date=dp.date)
 
   @timebudget
-  def update_festival_details(self, compute_shraaddha_tithis=False):
+  def update_festival_details(self, extra_assigners=()):
     """
 
     Festival data may be updated more frequently and a precomputed panchaanga may go out of sync. Hence we keep this method separate.
+    :param extra_assigners: callables taking this panchaanga, run right after the rule-based
+      festivals are assigned and before the ecliptic, nirnaya, tithi, solar and vaara assigners,
+      the relative festivals and the cleanups. A caller can add its own day-level computations
+      there (e.g. shraaddha tithis) and have their festivals take part in what follows.
     :return:
     """
     self._reset_festivals()
     rule_lookup_assigner = rule_repo_based.RuleLookupAssigner(panchaanga=self)
     rule_lookup_assigner.apply_festival_from_rules_repos()
-    if compute_shraaddha_tithis:
-      ShraaddhaTithiAssigner(panchaanga=self).assign_shraaddha_tithi()
+    for assign in extra_assigners:
+      assign(self)
     ecliptic.EclipticFestivalAssigner(panchaanga=self).assign_all()
     nirnaya.NirnayaFestivalAssigner(panchaanga=self).assign_all()
     tithi_festival.TithiFestivalAssigner(panchaanga=self).assign_all()
